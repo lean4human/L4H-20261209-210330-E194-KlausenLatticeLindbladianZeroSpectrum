@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-210330-E194-KlausenLatticeLindbladianZeroSpectrum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $H$ be a bounded self-adjoint Hamiltonian on $\\ell^2(\\mathbb Z)$, let $g>0$, and let $(L_k)_{k\\in\\mathbb Z}$ be a family of rank-one jump operators on that space. Assume finite range and translation invariance, in the matrix sense specified below. Consider the Lindblad generator on the complex Hilbert–Schmidt operators $\\mathrm{HS}(\\ell^2(\\mathbb Z))$, given by\n$$\\mathcal L(\\rho)=-i(H\\rho-\\rho H)+g\\sum_{k\\in\\mathbb Z}\\left(L_k\\rho L_k^*-\\tfrac12 L_k^*L_k\\rho-\\tfrac12\\rho L_k^*L_k\\right).$$\nProve that this generator has a bounded complex-linear realization on $E=\\ell^2(\\mathbb Z\\times\\mathbb Z;\\mathbb C)$ under matrix vectorization and that $0\\in\\sigma_{\\mathbb C}(\\mathcal L)$ there. The spectral membership supplies the additional hypothesis in Klausen’s Theorem 4.3.",
+          "title": "Klausen’s question on zero in the spectrum of rank-one lattice Lindbladians",
+          "value": "Spectral zero removes the extra membership hypothesis in Theorem 4.3 for the rank-one class, yielding its gapless-or-infinite-kernel alternative. The Hilbert–Schmidt operator space is essential to the spectral question."
+        },
+        "zh": {
+          "statement": "设 $H$ 是 $\\ell^2(\\mathbb Z)$ 上的有界自伴哈密顿算子，$g>0$，$(L_k)_{k\\in\\mathbb Z}$ 是该空间上秩一的跳跃算子族。假设满足下述矩阵意义的有限程及平移不变条件。考虑复 Hilbert–Schmidt 算子空间 $\\mathrm{HS}(\\ell^2(\\mathbb Z))$ 上的 Lindblad 生成元\n$$\\mathcal L(\\rho)=-i(H\\rho-\\rho H)+g\\sum_{k\\in\\mathbb Z}\\left(L_k\\rho L_k^*-\\tfrac12 L_k^*L_k\\rho-\\tfrac12\\rho L_k^*L_k\\right).$$\n证明在矩阵向量化下，该生成元在 $E=\\ell^2(\\mathbb Z\\times\\mathbb Z;\\mathbb C)$ 上存在有界复线性实现，并且 $0\\in\\sigma_{\\mathbb C}(\\mathcal L)$。此结论补足 Klausen 定理 4.3 的附加谱条件。",
+          "title": "Klausen 的秩一格点 Lindblad 生成元谱含零问题",
+          "value": "谱含零补足秩一类生成元应用定理 4.3 的附加谱假设，从而得到无谱隙或核为无限维的二择一结论。该谱问题特指 Hilbert–Schmidt 算子空间。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Frederik Ravn Klausen"
+        ],
+        "locator": "arXiv:2206.09879v3, §6.2, printed and PDF p. 14, fourth bullet: “Prove that if L is (Finite Range), (TransInv), and (Rank 1) then 0 ∈ σ(L), thereby strengthening Theorem 4.3.”",
+        "path": "README.md",
+        "prior_credit": "Klausen poses the question in §6.2, fourth bullet, in v3 dated 29 September 2025. Proposition 1.1 proves boundedness and Theorem 4.3 assumes spectral zero. The fixed TrureTuring declaration D5.S3.QuantumChannels.LatticeLindbladianZeroSpectrum.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 proves the matrix-kernel bounded realization and spectral zero with finite range and translation invariance alone. It therefore covers the original rank-one, self-adjoint, positive-coupling case under the registered banded Hamiltonian reading and matrix vectorization.",
+        "revision": "eb54c6370c478ffe1e35b316b4be7a054abda38f",
+        "sha256": "7d53b9c178e3b54fac7647bc844eec4ba43139797cf2d8ac0885d4f50d692e6d"
+      },
+      "state": "preparing",
+      "target_digest": "f7083f005b137af2430027f8e4db218846460623ee54b788fb913b780b0c4f9c"
+    }
+  }
 }
