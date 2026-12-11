@@ -28,11 +28,11 @@
         "authors": [
           "Frederik Ravn Klausen"
         ],
-        "locator": "arXiv:2206.09879v3, §6.2, printed and PDF p. 14, fourth bullet: “Prove that if L is (Finite Range), (TransInv), and (Rank 1) then 0 ∈ σ(L), thereby strengthening Theorem 4.3.”",
+        "locator": "Section Six, subsection Two, Further questions, page fourteen, fourth bullet. The question asks for spectral membership of zero under finite range, translation invariance and rank one.",
         "path": "README.md",
-        "prior_credit": "Klausen poses the question in §6.2, fourth bullet, in v3 dated 29 September 2025. Proposition 1.1 proves boundedness and Theorem 4.3 assumes spectral zero. The fixed TrureTuring declaration D5.S3.QuantumChannels.LatticeLindbladianZeroSpectrum.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 proves the matrix-kernel bounded realization and spectral zero with finite range and translation invariance alone. It therefore covers the original rank-one, self-adjoint, positive-coupling case under the registered banded Hamiltonian reading and matrix vectorization.",
-        "revision": "eb54c6370c478ffe1e35b316b4be7a054abda38f",
-        "sha256": "7d53b9c178e3b54fac7647bc844eec4ba43139797cf2d8ac0885d4f50d692e6d"
+        "prior_credit": "Frederik Ravn Klausen posed the question in the fourth bullet under Further questions in the third arXiv version and proved boundedness in Proposition One dot One. The Trureturing project later proved the spectral conclusion in the registered banded model under finite range and translation invariance alone.",
+        "revision": "333f8de0c2b8d2c5f5a4f768c7406b54f9efbdfa",
+        "sha256": "60bc5ebddb84bd19789ce59fb8f929d516765e091a970e9f1d34aae9d29bc904"
       },
       "state": "preparing",
       "target_digest": "f7083f005b137af2430027f8e4db218846460623ee54b788fb913b780b0c4f9c"
