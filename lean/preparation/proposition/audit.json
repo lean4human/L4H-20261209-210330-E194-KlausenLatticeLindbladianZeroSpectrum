@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Finite matrix units belong to the space, and the completion includes all square-summable kernels.",
+      "clause": "space",
+      "conclusion": "The Lean type is the complex square-summable kernel space indexed by pairs of integers.",
+      "definitions": "The Hilbert–Schmidt norm is the square sum of the entries in the position basis. Complex kernels therefore use exponent two.",
+      "dependencies": "Subsection Three dot One gives the isometric isomorphism by extending its map on matrix units.",
+      "hypotheses": "The domain identification applies to every Hilbert–Schmidt input independently of jump rank and support.",
+      "nonvacuity": "The matrix unit supported at the origin pair is a norm-one example of a kernel in this space.",
+      "quantifiers": "The domain is fixed for every choice of model parameters. Matrix pairs range over the entire integer line.",
+      "scope_and_credit": "Klausen gives the space and vectorization. The registered type encodes this complex Hilbert space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero Hamiltonian is allowed. Zero and negative coupling fall outside the stated premise.",
+      "clause": "hamiltonian-and-coupling",
+      "conclusion": "The Hamiltonian in the model is bounded and self-adjoint, and the real coupling is strictly positive.",
+      "definitions": "The star on a complex entry is conjugation. Swapping row and column when conjugating expresses Hermitian symmetry.",
+      "dependencies": "Subsection One dot One specifies a bounded self-adjoint Hamiltonian and a positive coupling.",
+      "hypotheses": "Positivity and Hermitian symmetry are explicit. Together with the other premises, the Hamiltonian is a finite sum of bounded lattice shifts.",
+      "nonvacuity": "Zero Hamiltonian, unit coupling and one position projection per site satisfy these assumptions.",
+      "quantifiers": "The real coupling and complex Hamiltonian coefficients are quantified universally. The entry symmetry covers every pair of sites.",
+      "scope_and_credit": "Klausen’s physical assumptions are retained even though the pinned theorem works for more general inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Radius zero admits diagonal Hamiltonians and a center entry in each jump. Entries at exactly the radius are permitted.",
+      "clause": "finite-range",
+      "conclusion": "The two strict inequalities force entries outside their respective supports to vanish.",
+      "definitions": "The Hamiltonian is banded, while each jump is supported in the closed radius interval about its own site in both matrix indices.",
+      "dependencies": "Page two gives the jump condition. Theorem Three dot Two, Equation Twenty-Two and Appendix A One support the Hamiltonian reading.",
+      "hypotheses": "The printed range display uses the jump index in the Hamiltonian clause. The banded reading is indicated by the Laurent representation and the example Hamiltonian.",
+      "nonvacuity": "A zero Hamiltonian and the family of position projections satisfy the support conditions at radius zero.",
+      "quantifiers": "One common natural radius applies to every pair of Hamiltonian indices and every triple of jump indices.",
+      "scope_and_credit": "The registered target and the Trureturing dossier disclose the same banded interpretation of Klausen’s range assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All translated sites remain in the integer lattice, so the condition requires no finite-system boundary convention.",
+      "clause": "translation",
+      "conclusion": "The unit shift and its inverse generate the corresponding identities for every integer translation.",
+      "definitions": "All matrix indices shift by one. For jump entries the operator label shifts by the same amount.",
+      "dependencies": "The shifts are defined in Equation Three and the next covariance statement is Equation Four.",
+      "hypotheses": "The shift fixes the Hamiltonian and carries the jump at one site to the jump at the next site.",
+      "nonvacuity": "Lattice translation carries each position projection to the next position projection and fixes the zero Hamiltonian.",
+      "quantifiers": "The Hamiltonian identity covers every pair of sites, and the jump identity covers every triple including the jump label.",
+      "scope_and_credit": "Klausen assumes these identities for the Hamiltonian and jump family, and derives covariance of the generator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single nonzero center entry has rank one. A zero jump fails the nonzero-entry condition.",
+      "clause": "rank-one",
+      "conclusion": "The nonzero witness excludes rank zero, so the matrix and the associated jump operator both have rank one.",
+      "definitions": "Vanishing two-by-two minors makes each column a multiple of a column containing a nonzero pivot.",
+      "dependencies": "Subsection One dot Two requires rank one for every integer jump label, and finite range gives the support model.",
+      "hypotheses": "The finite support permits this finite matrix rank test for every localized jump separately.",
+      "nonvacuity": "Every position projection has a nonzero center entry and all its two-by-two minors vanish.",
+      "quantifiers": "Every jump index has a nonzero entry, and the minor identity holds for every choice of rows and columns.",
+      "scope_and_credit": "The rank-one hypothesis comes from Klausen’s original question. The pinned proof includes this case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty sums contribute zero. At radius zero the same multiplication order and loss factors still apply.",
+      "clause": "generator",
+      "conclusion": "The coefficient expression implements the negative imaginary commutator, the jump gain and the two loss terms.",
+      "definitions": "The gain uses the adjoint on the right. The losses are the two ordered products with the jump adjoint times the jump, each scaled by one half.",
+      "dependencies": "The vectorization rule in Equation Nine and the full formula in Equation Ten match the gain definition after Equation Two, where the adjoint is on the right.",
+      "hypotheses": "Finite range makes each entrywise sum effectively finite. The real coupling multiplies the full dissipator.",
+      "nonvacuity": "Site projections in the radius-zero model act on diagonal and off-diagonal matrix units through the same formula.",
+      "quantifiers": "The action is specified at every output entry. The internal product and jump sums range over their respective integer indices.",
+      "scope_and_credit": "The formal entry formula represents Klausen’s generator in the position basis of the Hilbert–Schmidt space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness acts on the full Hilbert–Schmidt space, including inputs with infinite support.",
+      "clause": "bounded-realization",
+      "conclusion": "Existence includes the pointwise entry identity on every input. Any two witnesses satisfying that identity agree because output kernels are determined by all their entries.",
+      "definitions": "The continuous complex-linear endomorphism is a bounded linear operator on the stated complex normed kernel space.",
+      "dependencies": "Proposition One dot One supplies boundedness on page two. Page four explains the unitary change of representation.",
+      "hypotheses": "The source proves boundedness from finite range and translation invariance. The other frozen hypotheses describe the original question.",
+      "nonvacuity": "The site-projection model belongs to the bounded operator setting and supplies an admissible example.",
+      "quantifiers": "The bounded operator is chosen for each admissible model. Its entries agree for all inputs and every pair of sites.",
+      "scope_and_credit": "Klausen already proved the background boundedness. The realization and the spectral condition concern the same operator, so the target specifies the operator used in the new question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero, spectral membership allows failure of bounded invertibility with no nonzero kernel vector.",
+      "clause": "spectral-membership",
+      "conclusion": "The goal is membership of zero in the spectrum of the specified realization. This supplies the extra hypothesis of Theorem Four dot Three.",
+      "definitions": "The spectrum is taken over the complex numbers in the algebra of continuous complex-linear endomorphisms.",
+      "dependencies": "The fourth bullet on page fourteen requests this result, and the theorem on page six uses it as a premise. The corrected manuscript gives the equivalent conclusion directly in the statement.",
+      "hypotheses": "The fourth bullet assumes finite range, translation invariance and rank one in the source’s positive-coupling model.",
+      "nonvacuity": "The radius-zero position-projection example supplies a concrete instance of the universal question.",
+      "quantifiers": "For every admissible input model a single witness satisfies both the universal entry identity and the spectral condition.",
+      "scope_and_credit": "Klausen posed the question. Trureturing supplied a proof in the positive direction that covers the registered hypotheses.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d7c0c6fd20893ec52cabc2e2ea2ffd00914943e503dc2bd262014693abf206e8",
+  "repository": "lean4human/L4H-20261209-210330-E194-KlausenLatticeLindbladianZeroSpectrum",
+  "reviewer_operation": "site-review-0wQ7Nloi4hDpPJRWxvuxnQ5phNV_gFXJQdnEdmYdHQA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fourth bullet on page fourteen is the complete question. The eight clauses account for the complex Hilbert–Schmidt space, positive coupling and the self-adjoint Hamiltonian, common radius, translation, rank one, matrix entries, bounded realization and spectral membership. The range clause records the disclosed banded interpretation supported by the Laurent representation and examples. Equation Ten and the gain definition after Equation Two specify the full coupling and right adjoint. Proposition One dot One supplies boundedness. Theorem Four dot Three uses zero membership as an extra premise. The adjacent bullets ask separate questions.",
+  "source_digest": "60bc5ebddb84bd19789ce59fb8f929d516765e091a970e9f1d34aae9d29bc904",
+  "target_id": "proposition"
+}
