@@ -24,6 +24,30 @@
           "value": "谱含零补足秩一类生成元应用定理 4.3 的附加谱假设，从而得到无谱隙或核为无限维的二择一结论。该谱问题特指 Hilbert–Schmidt 算子空间。"
         }
       },
+      "review": {
+        "boundary_cases": "Radius zero is included, entries at the range boundary are allowed, and strictly positive coupling rules out zero coupling. Spectral membership need not be witnessed by an eigenvector.",
+        "correspondence": {
+          "conclusion": "A continuous complex-linear operator realizes the given entry formula on every kernel, and its complex spectrum contains zero.",
+          "correspondence": "The coupling multiplies the full dissipator as in Equation Ten, with the adjoint on the right of the gain. The displayed Equation Two appears to reverse that adjoint, while its ensuing gain definition agrees with the vectorized formula. The frozen manuscript discloses the banded Hamiltonian reading supported by the Laurent representation and nearest-neighbor examples.",
+          "definitions": "Matrix-unit vectorization identifies the complex Hilbert–Schmidt space of the line with the complex square-summable kernels on pairs of integers. Taking the operator adjoint transposes and conjugates the matrix entries.",
+          "hypotheses": "The scope is a common finite radius, positive real coupling, Hermitian Hamiltonian coefficients, one rank-one jump per site, and simultaneous translation invariance of the entries and jump index.",
+          "reviewer": "site-review-0wQ7Nloi4hDpPJRWxvuxnQ5phNV_gFXJQdnEdmYdHQA",
+          "scope": "The question concerns the infinite integer line and the complex Hilbert–Schmidt space. Its conclusion supplies the premise used by the gap or kernel theorem. The other bullets pose separate questions.",
+          "source_statement": "Page fourteen, Further questions, fourth bullet, asks for zero to belong to the spectrum of every finite-range translation-invariant rank-one lattice Lindbladian. Theorem Four dot Three uses this membership as an extra premise."
+        },
+        "dependencies": "Use the source assumptions and boundedness proposition on page two, the vectorization and generator formula on page four, and the distinction between the extra premise on page six and the new question on page fourteen.",
+        "domains": "The radius is natural, the coupling is real and positive, all lattice indices are integers, and both the entries and the scalar field of the linear operator are complex.",
+        "evidence": {
+          "audit_sha256": "c156537a2fe03b48d9d296065d26e1cd337c88496f16988562b17803803606b5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d7c0c6fd20893ec52cabc2e2ea2ffd00914943e503dc2bd262014693abf206e8"
+        },
+        "nonvacuity": "The zero Hamiltonian and the family of rank-one position projections meet every structural premise at radius zero and unit coupling.",
+        "preparer": "site-publication-333f8de0c2b8d2c5f5a4f768c7406b54f9efbdfa",
+        "reviewer": "site-review-0wQ7Nloi4hDpPJRWxvuxnQ5phNV_gFXJQdnEdmYdHQA",
+        "source_sha256": "60bc5ebddb84bd19789ce59fb8f929d516765e091a970e9f1d34aae9d29bc904",
+        "target_digest": "f7083f005b137af2430027f8e4db218846460623ee54b788fb913b780b0c4f9c"
+      },
       "source": {
         "authors": [
           "Frederik Ravn Klausen"
@@ -34,7 +58,7 @@
         "revision": "333f8de0c2b8d2c5f5a4f768c7406b54f9efbdfa",
         "sha256": "60bc5ebddb84bd19789ce59fb8f929d516765e091a970e9f1d34aae9d29bc904"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f7083f005b137af2430027f8e4db218846460623ee54b788fb913b780b0c4f9c"
     }
   }
