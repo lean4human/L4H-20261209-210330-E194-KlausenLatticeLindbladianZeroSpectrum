@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The Hilbert–Schmidt norm identifies this space with the square-summable matrix kernels.",
+      "id": "space",
+      "lean_fragment": "noncomputable abbrev KlausenLattice.KernelSpace := lp (fun _ : ℤ × ℤ => ℂ) 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is a common radius $r\\in\\mathbb N$ for all matrix entries. Writing $h(x,y)=\\langle\\delta_x,H\\delta_y\\rangle$ and $\\ell(k,x,y)=\\langle\\delta_x,L_k\\delta_y\\rangle$ for $k,x,y\\in\\mathbb Z$, assume $h(x,y)=\\overline{h(y,x)}$, $g>0$, and",
+      "id": "hamiltonian-and-coupling",
+      "lean_fragment": "    0 < g →\n    (∀ x y, h x y = star (h y x)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$|x-y|>r\\ \\Rightarrow\\ h(x,y)=0,\\qquad \\max(|x-k|,|y-k|)>r\\ \\Rightarrow\\ \\ell(k,x,y)=0.$$",
+      "id": "finite-range",
+      "lean_fragment": "def KlausenLattice.IsFiniteRange (r : ℕ) (h : ℤ → ℤ → ℂ) (ℓ : ℤ → ℤ → ℤ → ℂ) : Prop :=\n  (∀ x y, (r : ℤ) < |x - y| → h x y = 0) ∧\n  (∀ k x y, (r : ℤ) < max |x - k| |y - k| → ℓ k x y = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all indices assume $h(x+1,y+1)=h(x,y)$ and $\\ell(k+1,x+1,y+1)=\\ell(k,x,y)$.",
+      "id": "translation",
+      "lean_fragment": "def KlausenLattice.IsTranslationInvariant (h : ℤ → ℤ → ℂ) (ℓ : ℤ → ℤ → ℤ → ℂ) : Prop :=\n  (∀ x y, h (x + 1) (y + 1) = h x y) ∧\n  (∀ k x y, ℓ (k + 1) (x + 1) (y + 1) = ℓ k x y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $k$ the matrix $\\ell(k,\\cdot,\\cdot)$ is nonzero and all its $2\\times2$ minors vanish, equivalently the localized operator $L_k$ has rank one.",
+      "id": "rank-one",
+      "lean_fragment": "def KlausenLattice.IsRankOne (ℓ : ℤ → ℤ → ℤ → ℂ) : Prop :=\n  ∀ k, (∃ x y, ℓ k x y ≠ 0) ∧\n    ∀ x x' y y', ℓ k x y * ℓ k x' y' = ℓ k x y' * ℓ k x' y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\mathcal L(\\rho)=-i(H\\rho-\\rho H)+g\\sum_{k\\in\\mathbb Z}\\left(L_k\\rho L_k^*-\\tfrac12 L_k^*L_k\\rho-\\tfrac12\\rho L_k^*L_k\\right).$$",
+      "id": "generator",
+      "lean_fragment": "noncomputable def KlausenLattice.lindbladEntry (g : ℝ) (h : ℤ → ℤ → ℂ) (ℓ : ℤ → ℤ → ℤ → ℂ)\n    (ρ : ℤ × ℤ → ℂ) (x y : ℤ) : ℂ :=\n  -Complex.I * ((∑' z, h x z * ρ (z, y)) - ∑' z, ρ (x, z) * h z y) +\n    (g : ℂ) * ∑' k,\n      ((∑' u, ∑' v, ℓ k x u * ρ (u, v) * star (ℓ k y v)) -\n        (1 / 2 : ℂ) * ∑' z, (∑' w, star (ℓ k w x) * ℓ k w z) * ρ (z, y) -\n        (1 / 2 : ℂ) * ∑' z, ρ (x, z) * (∑' w, star (ℓ k w z) * ℓ k w y))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that this generator has a bounded complex-linear realization on $E=\\ell^2(\\mathbb Z\\times\\mathbb Z;\\mathbb C)$ under matrix vectorization",
+      "id": "bounded-realization",
+      "lean_fragment": "    ∃ t : KlausenLattice.KernelSpace →L[ℂ] KlausenLattice.KernelSpace,\n      (∀ ρ : KlausenLattice.KernelSpace, ∀ x y,\n        t ρ (x, y) = KlausenLattice.lindbladEntry g h ℓ ρ x y) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and that $0\\in\\sigma_{\\mathbb C}(\\mathcal L)$ there. The spectral membership supplies the additional hypothesis in Klausen’s Theorem 4.3.",
+      "id": "spectral-membership",
+      "lean_fragment": "      (∀ ρ : KlausenLattice.KernelSpace, ∀ x y,\n        t ρ (x, y) = KlausenLattice.lindbladEntry g h ℓ ρ x y) ∧\n      (0 : ℂ) ∈ spectrum ℂ t",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6f65d9884cb85a230db3dd3cad8f4d07ed443d90",
+  "reading": {
+    "en": {
+      "contribution": "The registered target expresses the question using square-summable complex matrix kernels. It asks for the bounded complex-linear realization of the specified generator and for membership of zero in its spectrum.",
+      "credit": "Frederik Ravn Klausen posed the question in the fourth bullet under Further questions in the third arXiv version and proved boundedness in Proposition One dot One. The Trureturing project later proved the spectral conclusion in the registered banded model under finite range and translation invariance alone.",
+      "motivation": "Klausen’s gaplessness or infinite-dimensional-kernel theorem assumes that the spectrum contains zero. The original question asks whether this premise follows from finite range, translation invariance and rank-one jumps on the complex Hilbert–Schmidt operator space.",
+      "statement": "Let $H$ be a bounded self-adjoint Hamiltonian on $\\ell^2(\\mathbb Z)$, let $g>0$, and let $(L_k)_{k\\in\\mathbb Z}$ be a family of rank-one jump operators on that space. Assume finite range and translation invariance, in the matrix sense specified below. Consider the Lindblad generator on the complex Hilbert–Schmidt operators $\\mathrm{HS}(\\ell^2(\\mathbb Z))$, given by\n$$\\mathcal L(\\rho)=-i(H\\rho-\\rho H)+g\\sum_{k\\in\\mathbb Z}\\left(L_k\\rho L_k^*-\\tfrac12 L_k^*L_k\\rho-\\tfrac12\\rho L_k^*L_k\\right).$$\nProve that this generator has a bounded complex-linear realization on $E=\\ell^2(\\mathbb Z\\times\\mathbb Z;\\mathbb C)$ under matrix vectorization and that $0\\in\\sigma_{\\mathbb C}(\\mathcal L)$ there. The spectral membership supplies the additional hypothesis in Klausen’s Theorem 4.3.",
+      "title": "Klausen’s question on zero in the spectrum of rank-one lattice Lindbladians"
+    },
+    "zh": {
+      "contribution": "登记命题以平方可和的复矩阵核表达原题。它要求给出指定生成元的有界复线性实现，并证明该实现的复谱含零。",
+      "credit": "弗雷德里克·拉文·克劳森在第三版预印本的“进一步的问题”第四条提出原题，并在命题一点一中证明有界性。Trureturing 项目的后续形式化在所登记的带状模型中仅用有限程和平移不变即证明了谱含零。",
+      "motivation": "克劳森关于无谱隙或核为无限维的定理以谱含零为附加前提。原题问在复希尔伯特–施密特算子空间上，有限程、平移不变且跳跃算子秩一是否足以推出这一前提。",
+      "statement": "设 $H$ 是 $\\ell^2(\\mathbb Z)$ 上的有界自伴哈密顿算子，$g>0$，$(L_k)_{k\\in\\mathbb Z}$ 是该空间上秩一的跳跃算子族。假设满足下述矩阵意义的有限程及平移不变条件。考虑复 Hilbert–Schmidt 算子空间 $\\mathrm{HS}(\\ell^2(\\mathbb Z))$ 上的 Lindblad 生成元\n$$\\mathcal L(\\rho)=-i(H\\rho-\\rho H)+g\\sum_{k\\in\\mathbb Z}\\left(L_k\\rho L_k^*-\\tfrac12 L_k^*L_k\\rho-\\tfrac12\\rho L_k^*L_k\\right).$$\n证明在矩阵向量化下，该生成元在 $E=\\ell^2(\\mathbb Z\\times\\mathbb Z;\\mathbb C)$ 上存在有界复线性实现，并且 $0\\in\\sigma_{\\mathbb C}(\\mathcal L)$。此结论补足 Klausen 定理 4.3 的附加谱条件。",
+      "title": "Klausen 的秩一格点 Lindblad 生成元谱含零问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-210330-E194-KlausenLatticeLindbladianZeroSpectrum",
+  "review_scope": {
+    "boundary_cases": "Radius zero is included, entries at the range boundary are allowed, and strictly positive coupling rules out zero coupling. Spectral membership need not be witnessed by an eigenvector.",
+    "correspondence": {
+      "conclusion": "A continuous complex-linear operator realizes the given entry formula on every kernel, and its complex spectrum contains zero.",
+      "correspondence": "The vectorization rule and Equation Ten place the adjoint on the right of the jump gain, as do Equation One and the gain in the boundedness appendix. Equation Two and its accompanying definition print the opposite order. Equation Ten together with the effective Hamiltonian gives the coupling on the full dissipator. The manuscript specifies the banded Hamiltonian interpretation supported by the Laurent representation and nearest-neighbor example.",
+      "definitions": "Matrix-unit vectorization identifies the complex Hilbert–Schmidt space of the line with the complex square-summable kernels on pairs of integers. Taking the operator adjoint transposes and conjugates the matrix entries.",
+      "hypotheses": "The scope is a common finite radius, positive real coupling, Hermitian Hamiltonian coefficients, one rank-one jump per site, and simultaneous translation invariance of the entries and jump index.",
+      "reviewer": "site-review-zw-zjT90pApOw35BPekehUo6unPZexWOTFZA2UX8C3I",
+      "scope": "The question concerns the infinite integer line and the complex Hilbert–Schmidt space. Its conclusion supplies the premise used by the gap or kernel theorem. The other bullets pose separate questions.",
+      "source_statement": "Page fourteen, Further questions, fourth bullet, asks for zero to belong to the spectrum of every finite-range translation-invariant rank-one lattice Lindbladian. Theorem Four dot Three uses this membership as an extra premise."
+    },
+    "dependencies": "Use the source assumptions and boundedness proposition on page two, the vectorization and generator formula on page four, and the distinction between the extra premise on page six and the new question on page fourteen.",
+    "domains": "The radius is natural, the coupling is real and positive, all lattice indices are integers, and both the entries and the scalar field of the linear operator are complex.",
+    "nonvacuity": "The zero Hamiltonian, unit coupling and one rank-one position projection per site meet every structural premise at radius zero.",
+    "preparer": "site-publication-6f65d9884cb85a230db3dd3cad8f4d07ed443d90",
+    "reviewer": "site-review-zw-zjT90pApOw35BPekehUo6unPZexWOTFZA2UX8C3I",
+    "source_sha256": "a81c2030d3651ca9f6390ccf525030c442a7f73692465e6d0615671d767af121",
+    "target_digest": "a9b8b791b3aa63aa5fb0595cb48c85a7dc0df66d0c491a46731b1fc6fceff8e2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Frederik Ravn Klausen"
+    ],
+    "locator": "Section Six, subsection Two, Further questions, page fourteen, fourth bullet. The question asks for spectral membership of zero under finite range, translation invariance and rank one.",
+    "path": "README.md",
+    "prior_credit": "Frederik Ravn Klausen posed the question in the fourth bullet under Further questions in the third arXiv version and proved boundedness in Proposition One dot One. The Trureturing project later proved the spectral conclusion in the registered banded model under finite range and translation invariance alone.",
+    "revision": "6f65d9884cb85a230db3dd3cad8f4d07ed443d90",
+    "sha256": "a81c2030d3651ca9f6390ccf525030c442a7f73692465e6d0615671d767af121"
+  },
+  "source_digest": "a81c2030d3651ca9f6390ccf525030c442a7f73692465e6d0615671d767af121",
+  "sources": {
+    "README.md": {
+      "sha256": "a81c2030d3651ca9f6390ccf525030c442a7f73692465e6d0615671d767af121"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped ENNReal BigOperators\n\n/-- Square-summable complex matrix kernels, identifying Hilbert–Schmidt operators on the line. -/\nnoncomputable abbrev KlausenLattice.KernelSpace := lp (fun _ : ℤ × ℤ => ℂ) 2\n\n/-- Matrix support of the Hamiltonian and the localized jump operators. -/\ndef KlausenLattice.IsFiniteRange (r : ℕ) (h : ℤ → ℤ → ℂ) (ℓ : ℤ → ℤ → ℤ → ℂ) : Prop :=\n  (∀ x y, (r : ℤ) < |x - y| → h x y = 0) ∧\n  (∀ k x y, (r : ℤ) < max |x - k| |y - k| → ℓ k x y = 0)\n\n/-- Simultaneous translation of all matrix indices by one lattice site. -/\ndef KlausenLattice.IsTranslationInvariant (h : ℤ → ℤ → ℂ) (ℓ : ℤ → ℤ → ℤ → ℂ) : Prop :=\n  (∀ x y, h (x + 1) (y + 1) = h x y) ∧\n  (∀ k x y, ℓ (k + 1) (x + 1) (y + 1) = ℓ k x y)\n\n/-- The Lindblad generator in matrix elements; all index sums are unconditional sums. -/\nnoncomputable def KlausenLattice.lindbladEntry (g : ℝ) (h : ℤ → ℤ → ℂ) (ℓ : ℤ → ℤ → ℤ → ℂ)\n    (ρ : ℤ × ℤ → ℂ) (x y : ℤ) : ℂ :=\n  -Complex.I * ((∑' z, h x z * ρ (z, y)) - ∑' z, ρ (x, z) * h z y) +\n    (g : ℂ) * ∑' k,\n      ((∑' u, ∑' v, ℓ k x u * ρ (u, v) * star (ℓ k y v)) -\n        (1 / 2 : ℂ) * ∑' z, (∑' w, star (ℓ k w x) * ℓ k w z) * ρ (z, y) -\n        (1 / 2 : ℂ) * ∑' z, ρ (x, z) * (∑' w, star (ℓ k w z) * ℓ k w y))\n\n/-- A finite-support matrix has rank one exactly when it is nonzero and all its two-by-two minors vanish. -/\ndef KlausenLattice.IsRankOne (ℓ : ℤ → ℤ → ℤ → ℂ) : Prop :=\n  ∀ k, (∃ x y, ℓ k x y ≠ 0) ∧\n    ∀ x x' y y', ℓ k x y * ℓ k x' y' = ℓ k x y' * ℓ k x' y\n\n/-- Klausen, arXiv:2206.09879v3, §6.2, fourth bullet. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (r : ℕ) (g : ℝ) (h : ℤ → ℤ → ℂ) (ℓ : ℤ → ℤ → ℤ → ℂ),\n    0 < g →\n    (∀ x y, h x y = star (h y x)) →\n    KlausenLattice.IsFiniteRange r h ℓ →\n    KlausenLattice.IsTranslationInvariant h ℓ →\n    KlausenLattice.IsRankOne ℓ →\n    ∃ t : KlausenLattice.KernelSpace →L[ℂ] KlausenLattice.KernelSpace,\n      (∀ ρ : KlausenLattice.KernelSpace, ∀ x y,\n        t ρ (x, y) = KlausenLattice.lindbladEntry g h ℓ ρ x y) ∧\n      (0 : ℂ) ∈ spectrum ℂ t\n",
+    "state": "preparing",
+    "target_digest": "a9b8b791b3aa63aa5fb0595cb48c85a7dc0df66d0c491a46731b1fc6fceff8e2"
+  },
+  "target_id": "proposition"
+}
