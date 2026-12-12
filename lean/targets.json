@@ -31,11 +31,11 @@
         "locator": "Section Six, subsection Two, Further questions, page fourteen, fourth bullet. The question asks for spectral membership of zero under finite range, translation invariance and rank one.",
         "path": "README.md",
         "prior_credit": "Frederik Ravn Klausen posed the question in the fourth bullet under Further questions in the third arXiv version and proved boundedness in Proposition One dot One. The Trureturing project later proved the spectral conclusion in the registered banded model under finite range and translation invariance alone.",
-        "revision": "333f8de0c2b8d2c5f5a4f768c7406b54f9efbdfa",
-        "sha256": "60bc5ebddb84bd19789ce59fb8f929d516765e091a970e9f1d34aae9d29bc904"
+        "revision": "6f65d9884cb85a230db3dd3cad8f4d07ed443d90",
+        "sha256": "a81c2030d3651ca9f6390ccf525030c442a7f73692465e6d0615671d767af121"
       },
       "state": "preparing",
-      "target_digest": "f7083f005b137af2430027f8e4db218846460623ee54b788fb913b780b0c4f9c"
+      "target_digest": "a9b8b791b3aa63aa5fb0595cb48c85a7dc0df66d0c491a46731b1fc6fceff8e2"
     }
   }
 }
