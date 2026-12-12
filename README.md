@@ -24,7 +24,7 @@ Location: Section Six, subsection Two, Further questions, page fourteen, fourth 
 
 Frederik Ravn Klausen posed the question in the fourth bullet under Further questions in the third arXiv version and proved boundedness in Proposition One dot One. The Trureturing project later proved the spectral conclusion in the registered banded model under finite range and translation invariance alone.
 
-Previous manuscript commit: `eb54c6370c478ffe1e35b316b4be7a054abda38f`
+Previous manuscript commit: `333f8de0c2b8d2c5f5a4f768c7406b54f9efbdfa`
 
 ## 中文题面
 

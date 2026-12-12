@@ -3,7 +3,7 @@ import Mathlib
 open scoped ENNReal BigOperators
 
 /-- Square-summable complex matrix kernels, identifying Hilbert–Schmidt operators on the line. -/
-abbrev KlausenLattice.KernelSpace := lp (fun _ : ℤ × ℤ => ℂ) 2
+noncomputable abbrev KlausenLattice.KernelSpace := lp (fun _ : ℤ × ℤ => ℂ) 2
 
 /-- Matrix support of the Hamiltonian and the localized jump operators. -/
 def KlausenLattice.IsFiniteRange (r : ℕ) (h : ℤ → ℤ → ℂ) (ℓ : ℤ → ℤ → ℤ → ℂ) : Prop :=
